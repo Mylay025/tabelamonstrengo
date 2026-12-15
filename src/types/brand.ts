@@ -1,4 +1,4 @@
-export type BrandType = 'genoma' | 'imperio' | 'kronos';
+export type BrandType = 'genoma' | 'imperio' | 'kronos' | 'phx';
 
 export interface BrandConfig {
   id: BrandType;
@@ -37,5 +37,14 @@ export const BRANDS: Record<BrandType, BrandConfig> = {
     primaryColor: '#00B4FF',
     accentColor: '#2563EB',
     headerBorderColor: 'rgba(0, 180, 255, 0.45)',
+  },
+  phx: {
+    id: 'phx',
+    name: 'PHX',
+    fullName: 'PHX',
+    tagline: 'QUALIDADE | SEGURANÇA | RESULTADOS',
+    primaryColor: '#E50914',
+    accentColor: '#E50914',
+    headerBorderColor: 'rgba(229, 9, 20, 0.5)',
   },
 };

@@ -32,13 +32,13 @@ export const ImperioHero: React.FC<ImperioHeroProps> = ({ onOpenWhatsAppConfig }
         </div>
 
         {/* Main Brand Title - Império Gold & White Finish */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase mb-3">
+        <h1 className="text-3xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase mb-3">
           <span className="text-[#F2B91E] drop-shadow-[0_0_25px_rgba(242,185,30,0.4)]">IMPÉRIO</span>{' '}
           <span className="text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">PHARMA</span>
         </h1>
 
         {/* Subtitle strictly matching prompt */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-neutral-300 mb-8 sm:mb-10 max-w-2xl">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-neutral-300 mb-8 sm:mb-10 max-w-2xl">
           <span>QUALIDADE</span>
           <span className="text-[#F2B91E] font-black">|</span>
           <span>SEGURANÇA</span>

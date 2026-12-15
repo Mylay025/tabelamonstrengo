@@ -48,10 +48,13 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
 
   const isImperio = brand === 'imperio';
   const isKronos = brand === 'kronos';
+  const isPhx = brand === 'phx';
   const brandDisplayName = isImperio
     ? 'Império Pharma'
     : isKronos
     ? 'Kronos Pharma'
+    : isPhx
+    ? 'PHX'
     : 'Genoma Labs';
 
   const total = calculateTotal(quoteItems);
@@ -87,37 +90,49 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
             ? 'bg-[#0B0906] border-[#292319]'
             : isKronos
             ? 'bg-[#040814] border-[#0E244D]'
+            : isPhx
+            ? 'bg-[#000000] border-[#E50914]'
             : 'bg-neutral-950 border-neutral-800'
         }`}
       >
         {/* Header */}
         <div
-          className={`px-5 py-4 flex items-center justify-between border-b shrink-0 ${
+          className={`px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2 border-b shrink-0 ${
             isImperio
               ? 'bg-gradient-to-r from-[#292319] via-[#14110C] to-[#292319] border-[#C99720]/50'
               : isKronos
               ? 'bg-gradient-to-r from-[#0B1A3D] via-[#071129] to-[#0B1A3D] border-[#00B4FF]/45'
+              : isPhx
+              ? 'bg-[#000000] border-b-2 border-[#E50914]'
               : 'bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-red-500/40'
           }`}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
             <ShoppingCart
-              className={`w-5 h-5 ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-white'
+              className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-white'
               }`}
             />
-            <h3 className="font-heading font-black text-white text-base tracking-wider uppercase">
+            <h3 className="font-heading font-black text-white text-sm sm:text-base tracking-wider uppercase truncate">
               SEU ORÇAMENTO
             </h3>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span
-              className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
+              className={`text-[11px] sm:text-xs font-mono font-bold px-2 py-0.5 rounded border whitespace-nowrap ${
                 isImperio
                   ? 'text-[#F2B91E] bg-[#292319]/90 border-[#C99720]/40'
                   : isKronos
                   ? 'text-[#38BDF8] bg-[#040814]/90 border-[#00B4FF]/40'
+                  : isPhx
+                  ? 'text-[#E50914] bg-[#000000] border-[#E50914]/60'
                   : 'text-red-100 bg-red-950/70 border border-red-400/40'
               }`}
             >
@@ -141,12 +156,20 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                 ? 'bg-[#292319] border-[#C99720] text-[#F2B91E]'
                 : isKronos
                 ? 'bg-[#071129] border-[#00B4FF] text-[#38BDF8]'
+                : isPhx
+                ? 'bg-[#000000] border-[#E50914] text-[#FFFFFF]'
                 : 'bg-red-950 border-red-600 text-red-200'
             }`}
           >
             <AlertCircle
               className={`w-4 h-4 shrink-0 ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-400'
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-red-400'
               }`}
             />
             <span>Adicione ao menos um produto para enviar o orçamento.</span>
@@ -159,13 +182,19 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-neutral-400">
               <PackageX
                 className={`w-12 h-12 mb-3 ${
-                  isImperio ? 'text-[#C99720]' : isKronos ? 'text-[#38BDF8]' : 'text-neutral-600'
+                  isImperio
+                    ? 'text-[#C99720]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-neutral-600'
                 }`}
               />
               <p className="font-bold text-sm text-neutral-300 uppercase mb-1">
                 Nenhum produto selecionado
               </p>
-              <p className="text-xs text-neutral-500 max-w-xs mb-4">
+              <p className={`text-xs max-w-xs mb-4 ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-500'}`}>
                 Clique nos produtos das tabelas para adicioná-los automaticamente a este orçamento.
               </p>
               <button
@@ -176,6 +205,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     ? 'bg-[#14110C] border-[#292319] hover:border-[#F2B91E]'
                     : isKronos
                     ? 'bg-[#071129] border-[#1E40AF]/60 hover:border-[#00B4FF]'
+                    : isPhx
+                    ? 'bg-[#000000] border-[#E50914]/60 hover:border-[#E50914]'
                     : 'bg-neutral-900 border border-neutral-700 hover:border-red-600'
                 }`}
               >
@@ -190,6 +221,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     ? 'border-[#292319] text-neutral-400'
                     : isKronos
                     ? 'border-[#0E244D] text-slate-400'
+                    : isPhx
+                    ? 'border-[#E50914]/40 text-[#BDBDBD]'
                     : 'border-neutral-800 text-neutral-400'
                 }`}
               >
@@ -202,6 +235,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                       ? 'text-[#F2B91E] hover:text-white'
                       : isKronos
                       ? 'text-[#38BDF8] hover:text-white'
+                      : isPhx
+                      ? 'text-[#E50914] hover:text-[#FFFFFF]'
                       : 'text-red-400 hover:text-red-300'
                   }`}
                 >
@@ -220,13 +255,15 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                         ? 'bg-[#14110C]/80 border-[#292319] hover:border-[#C99720]/40'
                         : isKronos
                         ? 'bg-[#071129]/80 border-[#1E3A8A]/70 hover:border-[#00B4FF]/50'
+                        : isPhx
+                        ? 'bg-[#000000] border-[#E50914]/40 hover:border-[#E50914]'
                         : 'bg-neutral-900/60 border-neutral-800 hover:border-neutral-700'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h4 className="text-sm font-bold text-neutral-100">{item.product.name}</h4>
-                        <span className="text-xs font-mono text-neutral-400 block">
+                        <span className={`text-xs font-mono block ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                           {item.product.concentration}
                         </span>
                       </div>
@@ -238,6 +275,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                             ? 'text-neutral-500 hover:text-[#F2B91E]'
                             : isKronos
                             ? 'text-slate-500 hover:text-[#38BDF8]'
+                            : isPhx
+                            ? 'text-[#BDBDBD] hover:text-[#E50914]'
                             : 'text-neutral-500 hover:text-red-400'
                         }`}
                         title="Remover item"
@@ -247,7 +286,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <div className="text-xs font-mono text-neutral-400">
+                      <div className={`text-xs font-mono ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                         {item.product.price}
                       </div>
 
@@ -278,7 +317,13 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                       <div className="text-right">
                         <span
                           className={`text-xs font-mono font-bold ${
-                            isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                            isImperio
+                              ? 'text-[#F2B91E]'
+                              : isKronos
+                              ? 'text-[#38BDF8]'
+                              : isPhx
+                              ? 'text-[#E50914]'
+                              : 'text-red-500'
                           }`}
                         >
                           {formatCurrency(subtotal)}
@@ -300,19 +345,27 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                 ? 'bg-[#14110C] border-[#292319]'
                 : isKronos
                 ? 'bg-[#071129] border-[#0E244D]'
+                : isPhx
+                ? 'bg-[#000000] border-[#E50914]/60'
                 : 'bg-neutral-900 border-neutral-800'
             }`}
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-xs text-neutral-400 block font-mono">TOTAL ESTIMADO</span>
-                <span className="text-xs text-neutral-500">
+                <span className={`text-xs block font-mono ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>TOTAL ESTIMADO</span>
+                <span className={`text-xs ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-500'}`}>
                   {quoteItems.length} {quoteItems.length === 1 ? 'item' : 'itens'} ({totalUnits} unid.)
                 </span>
               </div>
               <span
                 className={`text-2xl font-heading font-black tabular-nums ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-red-500'
                 }`}
               >
                 {formatCurrency(total)}
@@ -328,6 +381,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     ? 'bg-[#0B0906] hover:bg-[#292319] border-[#292319]'
                     : isKronos
                     ? 'bg-[#040814] hover:bg-[#0B1A3D] border-[#1E3A8A]'
+                    : isPhx
+                    ? 'bg-[#000000] hover:bg-[#E50914]/15 border-[#E50914]/50 text-[#BDBDBD]'
                     : 'bg-neutral-950 hover:bg-neutral-800 border-neutral-700'
                 }`}
                 title="Copiar texto"
@@ -346,6 +401,8 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] hover:from-[#F2B91E] hover:to-[#C99720] text-black shadow-yellow-950/40'
                     : isKronos
                     ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-[#2563EB] hover:to-[#00B4FF] text-white shadow-[0_0_20px_rgba(0,180,255,0.3)] border border-[#38BDF8]/50'
+                    : isPhx
+                    ? 'bg-[#E50914] hover:bg-[#E50914]/90 text-[#FFFFFF] shadow-[0_0_20px_rgba(229,9,20,0.4)] border border-[#E50914]'
                     : 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950'
                 }`}
               >

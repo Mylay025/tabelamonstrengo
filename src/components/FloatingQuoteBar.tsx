@@ -19,10 +19,13 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
 
   const isImperio = brand === 'imperio';
   const isKronos = brand === 'kronos';
+  const isPhx = brand === 'phx';
   const brandDisplayName = isImperio
     ? 'Império Pharma'
     : isKronos
     ? 'Kronos Pharma'
+    : isPhx
+    ? 'PHX'
     : 'Genoma Labs';
 
   const total = calculateTotal(quoteItems);
@@ -30,13 +33,15 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
   const whatsAppUrl = getWhatsAppQuoteUrl(quoteItems, brandDisplayName);
 
   return (
-    <div className="fixed bottom-5 left-4 right-4 sm:left-6 sm:right-auto z-40 max-w-md animate-slideUp">
+    <div className="fixed bottom-4 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-auto z-40 max-w-md animate-slideUp">
       <div
-        className={`backdrop-blur-md rounded-2xl p-2.5 sm:p-3 shadow-[0_8px_30px_rgba(0,0,0,0.9)] flex items-center justify-between gap-3 border ${
+        className={`backdrop-blur-md rounded-2xl p-2.5 sm:p-3 shadow-[0_8px_30px_rgba(0,0,0,0.9)] flex items-center justify-between gap-2 sm:gap-3 border ${
           isImperio
             ? 'bg-[#0B0906]/95 border-[#C99720]/50'
             : isKronos
             ? 'bg-[#040814]/95 border-[#00B4FF]/50 shadow-[0_0_24px_rgba(0,180,255,0.2)]'
+            : isPhx
+            ? 'bg-[#000000]/95 border-[#E50914] shadow-[0_0_24px_rgba(229,9,20,0.25)]'
             : 'bg-neutral-950/95 border-red-600/40'
         }`}
       >
@@ -52,12 +57,20 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
                 ? 'bg-[#14110C] border-[#C99720]/60 text-[#F2B91E]'
                 : isKronos
                 ? 'bg-[#071129] border-[#00B4FF]/60 text-[#38BDF8]'
+                : isPhx
+                ? 'bg-[#000000] border-[#E50914] text-[#E50914]'
                 : 'bg-red-950 border-red-600/50 text-red-500'
             }`}
           >
             <ShoppingCart
               className={`w-5 h-5 ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-400'
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-red-400'
               }`}
             />
             <span
@@ -66,6 +79,8 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
                   ? 'bg-[#F2B91E] text-black'
                   : isKronos
                   ? 'bg-[#00B4FF] text-[#040814]'
+                  : isPhx
+                  ? 'bg-[#E50914] text-[#FFFFFF]'
                   : 'bg-red-600 text-white'
               }`}
             >
@@ -74,12 +89,18 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
           </div>
 
           <div className="min-w-0">
-            <div className="text-[11px] font-mono text-neutral-400 truncate uppercase tracking-wider">
+            <div className={`text-[11px] font-mono truncate uppercase tracking-wider ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
               {quoteItems.length} {quoteItems.length === 1 ? 'item' : 'itens'} no orçamento
             </div>
             <div
               className={`text-sm sm:text-base font-heading font-black tabular-nums truncate ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-red-500'
               }`}
             >
               {formatCurrency(total)}
@@ -92,11 +113,13 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
           <button
             type="button"
             onClick={onOpenDrawer}
-            className={`px-3 py-2 text-xs font-bold uppercase rounded-lg border transition-colors ${
+            className={`px-2.5 sm:px-3 py-2 text-xs font-bold uppercase rounded-lg border transition-colors whitespace-nowrap ${
               isImperio
                 ? 'bg-[#14110C] hover:bg-[#292319] text-neutral-200 border-[#292319]'
                 : isKronos
                 ? 'bg-[#071129] hover:bg-[#0B1A3D] text-slate-200 border-[#1E3A8A]'
+                : isPhx
+                ? 'bg-[#000000] hover:bg-[#E50914]/15 text-[#FFFFFF] border-[#E50914]/60'
                 : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700'
             }`}
           >
@@ -112,6 +135,8 @@ export const FloatingQuoteBar: React.FC<FloatingQuoteBarProps> = ({
                 ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] hover:from-[#F2B91E] hover:to-[#C99720] text-black shadow-yellow-950/40'
                 : isKronos
                 ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-[#2563EB] hover:to-[#00B4FF] text-white shadow-[0_0_16px_rgba(0,180,255,0.3)] border border-[#38BDF8]/50'
+                : isPhx
+                ? 'bg-[#E50914] hover:bg-[#E50914]/90 text-[#FFFFFF] shadow-[0_0_16px_rgba(229,9,20,0.35)] border border-[#E50914]'
                 : 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950'
             }`}
             title="Enviar orçamento direto para o WhatsApp"

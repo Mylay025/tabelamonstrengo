@@ -42,10 +42,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
 
   const isImperio = brand === 'imperio';
   const isKronos = brand === 'kronos';
+  const isPhx = brand === 'phx';
   const brandDisplayName = isImperio
     ? 'Império Pharma'
     : isKronos
     ? 'Kronos Pharma'
+    : isPhx
+    ? 'PHX'
     : 'Genoma Labs';
 
   const total = calculateTotal(quoteItems);
@@ -78,10 +81,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
           ? 'bg-[#0B0906] bg-imperio-grid border-[#292319]'
           : isKronos
           ? 'bg-[#040814] bg-kronos-grid border-[#0E244D]'
+          : isPhx
+          ? 'bg-[#000000] border-[#E50914]/40'
           : 'bg-black bg-lab-grid border-neutral-900'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -91,12 +96,20 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                 ? 'bg-[#292319]/80 border border-[#C99720]/50 text-[#F2B91E]'
                 : isKronos
                 ? 'bg-[#071129]/90 border border-[#00B4FF]/45 text-[#38BDF8]'
+                : isPhx
+                ? 'bg-[#000000] border border-[#E50914]/60 text-[#E50914]'
                 : 'bg-red-950/40 border border-red-600/30 text-red-400'
             }`}
           >
             <ShoppingCart
               className={`w-3.5 h-3.5 ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-red-500'
               }`}
             />
             <span>Lista de Pedido</span>
@@ -110,6 +123,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                   ? 'text-[#F2B91E] drop-shadow-[0_0_15px_rgba(242,185,30,0.35)]'
                   : isKronos
                   ? 'text-[#38BDF8] drop-shadow-[0_0_18px_rgba(0,180,255,0.45)]'
+                  : isPhx
+                  ? 'text-[#E50914]'
                   : 'text-red-600'
               }
             >
@@ -117,7 +132,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
             </span>
           </h2>
 
-          <p className="mt-2 text-sm sm:text-base text-neutral-400">
+          <p className={`mt-2 text-sm sm:text-base ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
             Revise os produtos selecionados, ajuste as quantidades e envie direto para o WhatsApp.
           </p>
         </div>
@@ -130,12 +145,20 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                 ? 'bg-[#292319] border border-[#C99720] text-[#F2B91E]'
                 : isKronos
                 ? 'bg-[#071129] border border-[#00B4FF] text-[#38BDF8]'
+                : isPhx
+                ? 'bg-[#000000] border border-[#E50914] text-[#FFFFFF]'
                 : 'bg-red-950/80 border border-red-600/60 text-red-200'
             }`}
           >
             <AlertCircle
               className={`w-5 h-5 shrink-0 ${
-                isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-400'
+                isImperio
+                  ? 'text-[#F2B91E]'
+                  : isKronos
+                  ? 'text-[#38BDF8]'
+                  : isPhx
+                  ? 'text-[#E50914]'
+                  : 'text-red-400'
               }`}
             />
             <span>Por favor, selecione pelo menos um produto na tabela acima antes de enviar o orçamento.</span>
@@ -149,24 +172,34 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               ? 'bg-[#0B0906] border border-[#292319]'
               : isKronos
               ? 'bg-[#040814] border border-[#1E40AF]/60 shadow-[0_0_28px_rgba(0,180,255,0.14)]'
+              : isPhx
+              ? 'bg-[#000000] border border-[#E50914]'
               : 'bg-neutral-950 border border-neutral-800'
           }`}
         >
           
           {/* Header of the Quote Box */}
           <div
-            className={`px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b ${
+            className={`px-4 sm:px-5 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b ${
               isImperio
                 ? 'bg-gradient-to-r from-[#292319] via-[#14110C] to-[#292319] border-[#C99720]/50'
                 : isKronos
                 ? 'bg-gradient-to-r from-[#0B1A3D] via-[#071129] to-[#0B1A3D] border-[#00B4FF]/45'
+                : isPhx
+                ? 'bg-[#000000] border-b-2 border-[#E50914]'
                 : 'bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-red-500/40'
             }`}
           >
             <div className="flex items-center gap-2.5">
               <ShoppingCart
                 className={`w-5 h-5 ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-white'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-white'
                 }`}
               />
               <span className="text-base sm:text-lg font-heading font-black tracking-wider uppercase text-white">
@@ -181,6 +214,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     ? 'text-[#F2B91E] bg-[#292319]/90 border-[#C99720]/40'
                     : isKronos
                     ? 'text-[#38BDF8] bg-[#040814]/90 border-[#00B4FF]/40'
+                    : isPhx
+                    ? 'text-[#E50914] bg-[#000000] border-[#E50914]/60'
                     : 'text-red-100 bg-red-950/70 border border-red-400/40'
                 }`}
               >
@@ -196,6 +231,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                       ? 'text-neutral-300 hover:text-white bg-[#14110C] hover:bg-[#292319] border-[#292319]'
                       : isKronos
                       ? 'text-slate-300 hover:text-white bg-[#071129] hover:bg-[#0B1A3D] border-[#1E3A8A]'
+                      : isPhx
+                      ? 'text-[#BDBDBD] hover:text-[#FFFFFF] bg-[#000000] hover:bg-[#E50914]/15 border-[#E50914]/50'
                       : 'text-red-200 hover:text-white bg-red-900/40 hover:bg-red-900/80 border-red-400/30'
                   }`}
                   title="Remover todos os itens da lista"
@@ -217,6 +254,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     ? 'bg-[#14110C] border border-[#292319] text-[#C99720]'
                     : isKronos
                     ? 'bg-[#071129] border border-[#1E40AF]/60 text-[#38BDF8]'
+                    : isPhx
+                    ? 'bg-[#000000] border border-[#E50914]/60 text-[#E50914]'
                     : 'bg-neutral-900 border border-neutral-800 text-neutral-500'
                 }`}
               >
@@ -225,7 +264,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               <h3 className="text-base font-bold text-neutral-300 uppercase tracking-wider mb-2">
                 Nenhum produto selecionado no momento
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-500 max-w-md mb-6">
+              <p className={`text-xs sm:text-sm max-w-md mb-6 ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-500'}`}>
                 Navegue pelas tabelas de produtos acima e clique diretamente sobre qualquer item para adicioná-lo ao seu orçamento.
               </p>
               <a
@@ -235,13 +274,21 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     ? 'bg-[#14110C] hover:bg-[#292319] border-[#292319] hover:border-[#F2B91E]'
                     : isKronos
                     ? 'bg-[#071129] hover:bg-[#0B1A3D] border-[#1E40AF]/60 hover:border-[#00B4FF]'
+                    : isPhx
+                    ? 'bg-[#000000] hover:bg-[#E50914]/15 border-[#E50914]/60 hover:border-[#E50914]'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-700 hover:border-red-600'
                 }`}
               >
                 <span>Explorar Tabela de Produtos</span>
                 <ArrowRight
                   className={`w-3.5 h-3.5 ${
-                    isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                    isImperio
+                      ? 'text-[#F2B91E]'
+                      : isKronos
+                      ? 'text-[#38BDF8]'
+                      : isPhx
+                      ? 'text-[#E50914]'
+                      : 'text-red-500'
                   }`}
                 />
               </a>
@@ -258,6 +305,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                           ? 'bg-[#14110C] border-[#292319]'
                           : isKronos
                           ? 'bg-[#071129] border-[#1E3A8A]/70'
+                          : isPhx
+                          ? 'bg-[#000000] border-[#E50914]/70'
                           : 'bg-neutral-900/90 border-neutral-800'
                       }`}
                     >
@@ -281,6 +330,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                               ? `border-[#292319]/60 ${isAlternate ? 'bg-[#14110C]/40' : 'bg-[#0B0906]'}`
                               : isKronos
                               ? `border-[#1E3A8A]/45 ${isAlternate ? 'bg-[#071129]/70' : 'bg-[#040814]'}`
+                              : isPhx
+                              ? 'border-[#E50914]/35 bg-[#000000]'
                               : `border-neutral-800/60 ${isAlternate ? 'bg-neutral-900/30' : 'bg-black'}`
                           }`}
                         >
@@ -290,12 +341,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                           </td>
 
                           {/* Concentração */}
-                          <td className="py-3.5 px-3 text-center text-xs font-mono text-neutral-300">
+                          <td className={`py-3.5 px-3 text-center text-xs font-mono ${isPhx ? 'text-[#FFFFFF]' : 'text-neutral-300'}`}>
                             {item.product.concentration}
                           </td>
 
                           {/* Preço Unitário */}
-                          <td className="py-3.5 px-3 text-right text-xs font-mono text-neutral-400">
+                          <td className={`py-3.5 px-3 text-right text-xs font-mono ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                             {item.product.price}
                           </td>
 
@@ -328,6 +379,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                                     ? 'focus:ring-[#F2B91E]'
                                     : isKronos
                                     ? 'focus:ring-[#00B4FF]'
+                                    : isPhx
+                                    ? 'focus:ring-[#E50914]'
                                     : 'focus:ring-red-500'
                                 }`}
                                 aria-label="Quantidade"
@@ -348,7 +401,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                           {/* Subtotal */}
                           <td
                             className={`py-3.5 px-4 text-right font-mono font-bold text-sm tabular-nums ${
-                              isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                              isImperio
+                                ? 'text-[#F2B91E]'
+                                : isKronos
+                                ? 'text-[#38BDF8]'
+                                : isPhx
+                                ? 'text-[#E50914]'
+                                : 'text-red-500'
                             }`}
                           >
                             {formatCurrency(subtotal)}
@@ -364,6 +423,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                                   ? 'text-neutral-500 hover:text-[#F2B91E] hover:bg-[#14110C]'
                                   : isKronos
                                   ? 'text-slate-500 hover:text-[#38BDF8] hover:bg-[#071129]'
+                                  : isPhx
+                                  ? 'text-[#BDBDBD] hover:text-[#E50914] hover:bg-[#E50914]/10'
                                   : 'text-neutral-500 hover:text-red-400 hover:bg-neutral-900'
                               }`}
                               title="Remover produto da lista"
@@ -382,7 +443,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               {/* Mobile Cards View */}
               <div
                 className={`sm:hidden divide-y ${
-                  isImperio ? 'divide-[#292319]' : isKronos ? 'divide-[#0E244D]' : 'divide-neutral-800/80'
+                  isImperio
+                    ? 'divide-[#292319]'
+                    : isKronos
+                    ? 'divide-[#0E244D]'
+                    : isPhx
+                    ? 'divide-[#E50914]/35'
+                    : 'divide-neutral-800/80'
                 }`}
               >
                 {quoteItems.map((item) => {
@@ -391,13 +458,19 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     <div
                       key={item.product.id}
                       className={`p-4 space-y-3 ${
-                        isImperio ? 'bg-[#0B0906]' : isKronos ? 'bg-[#040814]' : 'bg-neutral-950'
+                        isImperio
+                          ? 'bg-[#0B0906]'
+                          : isKronos
+                          ? 'bg-[#040814]'
+                          : isPhx
+                          ? 'bg-[#000000]'
+                          : 'bg-neutral-950'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <h4 className="font-bold text-sm text-neutral-100">{item.product.name}</h4>
-                          <span className="text-xs font-mono text-neutral-400 block mt-0.5">
+                          <span className={`text-xs font-mono block mt-0.5 ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                             {item.product.concentration}
                           </span>
                         </div>
@@ -409,6 +482,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                               ? 'text-neutral-500 hover:text-[#F2B91E]'
                               : isKronos
                               ? 'text-slate-500 hover:text-[#38BDF8]'
+                              : isPhx
+                              ? 'text-[#BDBDBD] hover:text-[#E50914]'
                               : 'text-neutral-500 hover:text-red-400'
                           }`}
                           aria-label={`Remover ${item.product.name}`}
@@ -417,8 +492,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         </button>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1">
-                        <div className="text-xs text-neutral-400 font-mono">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div className={`text-xs font-mono ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                           Unit: <span className="text-neutral-200">{item.product.price}</span>
                         </div>
 
@@ -447,10 +522,16 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         </div>
 
                         <div className="text-right">
-                          <span className="text-xs text-neutral-400 block">Subtotal</span>
+                          <span className={`text-xs block ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>Subtotal</span>
                           <span
                             className={`font-mono font-bold text-sm ${
-                              isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                              isImperio
+                                ? 'text-[#F2B91E]'
+                                : isKronos
+                                ? 'text-[#38BDF8]'
+                                : isPhx
+                                ? 'text-[#E50914]'
+                                : 'text-red-500'
                             }`}
                           >
                             {formatCurrency(subtotal)}
@@ -469,13 +550,15 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     ? 'bg-[#14110C] border-[#292319]'
                     : isKronos
                     ? 'bg-[#071129] border-[#0E244D]'
+                    : isPhx
+                    ? 'bg-[#000000] border-[#E50914]/60'
                     : 'bg-neutral-900/90 border-neutral-800'
                 }`}
               >
                 {/* Total breakdown */}
                 <div className="w-full md:w-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
                   <div>
-                    <span className="text-xs text-neutral-400 uppercase font-mono tracking-wider block">
+                    <span className={`text-xs uppercase font-mono tracking-wider block ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                       Total de Itens
                     </span>
                     <span className="text-sm sm:text-base font-bold text-neutral-200">
@@ -485,15 +568,27 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
 
                   <div
                     className={`border-t sm:border-t-0 sm:border-l pt-2 sm:pt-0 sm:pl-8 ${
-                      isImperio ? 'border-[#292319]' : isKronos ? 'border-[#1E3A8A]' : 'border-neutral-800'
+                      isImperio
+                        ? 'border-[#292319]'
+                        : isKronos
+                        ? 'border-[#1E3A8A]'
+                        : isPhx
+                        ? 'border-[#E50914]/40'
+                        : 'border-neutral-800'
                     }`}
                   >
-                    <span className="text-xs text-neutral-400 uppercase font-mono tracking-wider block">
+                    <span className={`text-xs uppercase font-mono tracking-wider block ${isPhx ? 'text-[#BDBDBD]' : 'text-neutral-400'}`}>
                       Total Estimado
                     </span>
                     <span
                       className={`text-2xl sm:text-3xl font-heading font-black tabular-nums ${
-                        isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                        isImperio
+                          ? 'text-[#F2B91E]'
+                          : isKronos
+                          ? 'text-[#38BDF8]'
+                          : isPhx
+                          ? 'text-[#E50914]'
+                          : 'text-red-500'
                       }`}
                     >
                       {formatCurrency(total)}
@@ -511,6 +606,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         ? 'bg-[#0B0906] hover:bg-[#292319] text-neutral-300 hover:text-white border-[#292319]'
                         : isKronos
                         ? 'bg-[#040814] hover:bg-[#0B1A3D] text-slate-300 hover:text-white border-[#1E3A8A]'
+                        : isPhx
+                        ? 'bg-[#000000] hover:bg-[#E50914]/15 text-[#BDBDBD] hover:text-[#FFFFFF] border-[#E50914]/50'
                         : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border-neutral-700'
                     }`}
                     title="Copiar texto do orçamento para a área de transferência"
@@ -524,11 +621,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleSendWhatsApp}
-                    className={`w-full sm:w-auto px-6 py-3.5 rounded-lg text-xs sm:text-sm font-heading font-black uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all duration-150 active:scale-95 ${
+                    className={`w-full sm:w-auto px-4 sm:px-6 py-3.5 rounded-lg text-xs sm:text-sm font-heading font-black uppercase tracking-wider flex items-center justify-center gap-2.5 text-center transition-all duration-150 active:scale-95 ${
                       isImperio
                         ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] hover:from-[#F2B91E] hover:to-[#C99720] text-black shadow-[0_4px_25px_rgba(242,185,30,0.35)]'
                         : isKronos
                         ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-[#2563EB] hover:to-[#00B4FF] text-white shadow-[0_4px_25px_rgba(0,180,255,0.35)] border border-[#38BDF8]/50'
+                        : isPhx
+                        ? 'bg-[#E50914] hover:bg-[#E50914]/90 text-[#FFFFFF] shadow-[0_4px_25px_rgba(229,9,20,0.45)] border border-[#E50914]'
                         : 'bg-gradient-to-r from-red-600 via-red-500 to-red-600 hover:from-red-500 hover:to-red-500 text-white shadow-[0_4px_25px_rgba(220,38,38,0.45)]'
                     }`}
                   >

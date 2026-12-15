@@ -52,11 +52,11 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
       className="overflow-hidden rounded-xl bg-[#040814] border border-[#1E40AF]/60 shadow-[0_0_28px_rgba(0,180,255,0.14)]"
     >
       {/* Category Header */}
-      <div className="bg-gradient-to-r from-[#0B1A3D] via-[#071129] to-[#0B1A3D] px-5 py-3.5 flex items-center justify-between border-b border-[#00B4FF]/45">
-        <div className="flex items-center gap-2.5">
-          <div className="w-2 h-2 bg-[#00B4FF] rounded-full shadow-[0_0_8px_#00B4FF]" />
-          <div>
-            <h3 className="text-base sm:text-lg font-heading font-black tracking-wider uppercase text-white">
+      <div className="bg-gradient-to-r from-[#0B1A3D] via-[#071129] to-[#0B1A3D] px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2 border-b border-[#00B4FF]/45">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div className="w-2 h-2 bg-[#00B4FF] rounded-full shadow-[0_0_8px_#00B4FF] shrink-0" />
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-lg font-heading font-black tracking-wider uppercase text-white truncate">
               {category.title}
             </h3>
             <span className="block text-[10px] font-mono tracking-[0.2em] uppercase text-[#38BDF8]">
@@ -64,23 +64,23 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
             </span>
           </div>
         </div>
-        <span className="text-xs font-mono font-bold text-[#38BDF8] bg-[#040814]/90 px-2.5 py-0.5 rounded border border-[#00B4FF]/40 shadow-[0_0_10px_rgba(0,180,255,0.15)]">
+        <span className="text-[11px] sm:text-xs font-mono font-bold text-[#38BDF8] bg-[#040814]/90 px-2 sm:px-2.5 py-0.5 rounded border border-[#00B4FF]/40 shadow-[0_0_10px_rgba(0,180,255,0.15)] shrink-0 whitespace-nowrap">
           {category.items.length} ITENS
         </span>
       </div>
 
       {/* Responsive Table Container */}
       <div className="w-full overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[340px]">
+        <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#071129] text-slate-200 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase border-b border-[#1E3A8A]/70">
-              <th scope="col" className="py-3 px-4 sm:px-5 text-left font-bold text-white">
+            <tr className="bg-[#071129] text-slate-200 text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase border-b border-[#1E3A8A]/70">
+              <th scope="col" className="py-2.5 sm:py-3 px-2.5 sm:px-5 text-left font-bold text-white">
                 PRODUTO
               </th>
-              <th scope="col" className="py-3 px-3 text-center font-bold text-slate-200">
+              <th scope="col" className="py-2.5 sm:py-3 px-1.5 sm:px-3 text-center font-bold text-slate-200">
                 CONCENTRAÇÃO
               </th>
-              <th scope="col" className="py-3 px-4 sm:px-5 text-right font-bold text-[#38BDF8]">
+              <th scope="col" className="py-2.5 sm:py-3 px-2.5 sm:px-5 text-right font-bold text-[#38BDF8]">
                 VALOR
               </th>
             </tr>
@@ -105,8 +105,8 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
                   title={isSelected ? 'Clique para desmarcar do orçamento' : 'Clique para adicionar ao orçamento'}
                 >
                   {/* Nome do Produto */}
-                  <td className="py-3 sm:py-3.5 px-4 sm:px-5 text-left text-xs sm:text-sm font-semibold tracking-wide">
-                    <div className="flex items-center gap-2.5">
+                  <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-5 text-left text-[11px] sm:text-sm font-semibold tracking-wide">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                       <div
                         className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
@@ -117,12 +117,12 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
                         <Check className={`w-3 h-3 ${isSelected ? 'opacity-100' : 'opacity-0'}`} />
                       </div>
 
-                      <span className={isSelected ? 'text-[#38BDF8] font-bold' : 'text-slate-100'}>
+                      <span className={`min-w-0 leading-snug ${isSelected ? 'text-[#38BDF8] font-bold' : 'text-slate-100'}`}>
                         {item.name}
                       </span>
 
                       {isSelected && selectedItem && (
-                        <span className="ml-1 text-[10px] font-mono font-bold text-[#040814] bg-[#38BDF8] border border-[#00B4FF] px-1.5 py-0.2 rounded">
+                        <span className="ml-0.5 sm:ml-1 text-[10px] font-mono font-bold text-[#040814] bg-[#38BDF8] border border-[#00B4FF] px-1.5 py-0.2 rounded shrink-0">
                           {selectedItem.quantity > 1 ? `x${selectedItem.quantity}` : 'Sel'}
                         </span>
                       )}
@@ -130,12 +130,12 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
                   </td>
 
                   {/* Concentração */}
-                  <td className="py-3 sm:py-3.5 px-3 text-center text-xs sm:text-sm font-mono text-slate-300 tabular-nums">
+                  <td className="py-2.5 sm:py-3.5 px-1.5 sm:px-3 text-center text-[11px] sm:text-sm font-mono text-slate-300 tabular-nums leading-snug">
                     {item.concentration}
                   </td>
 
                   {/* Valor */}
-                  <td className="py-3 sm:py-3.5 px-4 sm:px-5 text-right text-xs sm:text-sm font-mono font-bold text-[#38BDF8] whitespace-nowrap tabular-nums">
+                  <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-5 text-right text-[11px] sm:text-sm font-mono font-bold text-[#38BDF8] whitespace-nowrap tabular-nums">
                     {item.price}
                   </td>
                 </tr>
@@ -158,7 +158,7 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
       id="produtos"
       className="relative py-16 sm:py-24 bg-[#040814] bg-kronos-grid border-b border-[#0E244D]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#071129]/90 border border-[#00B4FF]/45 rounded text-xs font-mono uppercase tracking-widest text-[#38BDF8] shadow-[0_0_16px_rgba(0,180,255,0.15)] mb-3">
@@ -177,7 +177,7 @@ export const KronosProductsSection: React.FC<KronosProductsSectionProps> = ({
         </div>
 
         {/* Tip / Interactive Banner */}
-        <div className="mb-6 max-w-2xl mx-auto p-3 bg-[#071129]/80 border border-[#1E40AF]/60 rounded-xl flex items-center justify-between gap-3 text-xs text-slate-300 shadow-[0_0_18px_rgba(37,99,235,0.12)]">
+        <div className="mb-6 max-w-2xl mx-auto p-3 bg-[#071129]/80 border border-[#1E40AF]/60 rounded-xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-300 shadow-[0_0_18px_rgba(37,99,235,0.12)]">
           <div className="flex items-center gap-2.5">
             <Info className="w-4 h-4 text-[#38BDF8] shrink-0" />
             <span>

@@ -22,12 +22,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsAppConfig }) => {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         
         {/* Main Brand Title - Metallic Finish */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase text-metallic mb-3">
+        <h1 className="text-3xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase text-metallic mb-3">
           GENOMA <span className="text-red-600 drop-shadow-[0_0_20px_rgba(220,38,38,0.5)]">LABS</span>
         </h1>
 
         {/* Subtitle strictly matching prompt */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-neutral-300 mb-8 sm:mb-10 max-w-2xl">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-neutral-300 mb-8 sm:mb-10 max-w-2xl">
           <span>QUALIDADE</span>
           <span className="text-red-600 font-black">|</span>
           <span>SEGURANÇA</span>

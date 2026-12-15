@@ -52,7 +52,7 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
 
   return (
     <section id="produtos" className="relative py-16 sm:py-24 bg-[#0B0906] border-b border-[#292319]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -71,7 +71,7 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
         </div>
 
         {/* Tip / Interactive Banner */}
-        <div className="mb-6 max-w-2xl mx-auto p-3 bg-[#292319]/50 border border-[#C99720]/40 rounded-xl flex items-center justify-between gap-3 text-xs text-neutral-300">
+        <div className="mb-6 max-w-2xl mx-auto p-3 bg-[#292319]/50 border border-[#C99720]/40 rounded-xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-neutral-300">
           <div className="flex items-center gap-2.5">
             <Info className="w-4 h-4 text-[#F2B91E] shrink-0" />
             <span>
@@ -161,30 +161,30 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
               className="overflow-hidden rounded-xl bg-[#0B0906] border border-[#292319] shadow-[0_4px_25px_rgba(0,0,0,0.85)]"
             >
               {/* Category Header */}
-              <div className="bg-gradient-to-r from-[#292319] via-[#14110C] to-[#292319] px-5 py-3.5 flex items-center justify-between border-b border-[#C99720]/50">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#F2B91E] rounded-full shadow-[0_0_6px_#F2B91E]" />
-                  <h3 className="text-base sm:text-lg font-heading font-black tracking-wider uppercase text-white">
+              <div className="bg-gradient-to-r from-[#292319] via-[#14110C] to-[#292319] px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2 border-b border-[#C99720]/50">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-2 h-2 bg-[#F2B91E] rounded-full shadow-[0_0_6px_#F2B91E] shrink-0" />
+                  <h3 className="text-sm sm:text-lg font-heading font-black tracking-wider uppercase text-white truncate">
                     {category.title}
                   </h3>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#F2B91E] bg-[#292319]/80 px-2 py-0.5 rounded border border-[#C99720]/40">
+                <span className="text-[11px] sm:text-xs font-mono font-bold text-[#F2B91E] bg-[#292319]/80 px-2 py-0.5 rounded border border-[#C99720]/40 shrink-0 whitespace-nowrap">
                   {category.items.length} ITENS
                 </span>
               </div>
 
               {/* Responsive Table Container */}
               <div className="w-full overflow-x-auto">
-                <table className="w-full text-left border-collapse min-w-[340px]">
+                <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#14110C] text-neutral-300 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase border-b border-[#292319]">
-                      <th scope="col" className="py-3 px-4 sm:px-5 text-left font-bold text-white">
+                    <tr className="bg-[#14110C] text-neutral-300 text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase border-b border-[#292319]">
+                      <th scope="col" className="py-2.5 sm:py-3 px-2.5 sm:px-5 text-left font-bold text-white">
                         PRODUTOS
                       </th>
-                      <th scope="col" className="py-3 px-3 text-center font-bold text-white">
+                      <th scope="col" className="py-2.5 sm:py-3 px-1.5 sm:px-3 text-center font-bold text-white">
                         CONCENTRAÇÃO
                       </th>
-                      <th scope="col" className="py-3 px-4 sm:px-5 text-right font-bold text-[#F2B91E]">
+                      <th scope="col" className="py-2.5 sm:py-3 px-2.5 sm:px-5 text-right font-bold text-[#F2B91E]">
                         VALOR
                       </th>
                     </tr>
@@ -209,8 +209,8 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
                           title={isSelected ? 'Clique para desmarcar do orçamento' : 'Clique para adicionar ao orçamento'}
                         >
                           {/* Nome do Produto com Indicador Visual Discreto */}
-                          <td className="py-3 sm:py-3.5 px-4 sm:px-5 text-left text-xs sm:text-sm font-semibold tracking-wide">
-                            <div className="flex items-center gap-2.5">
+                          <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-5 text-left text-[11px] sm:text-sm font-semibold tracking-wide">
+                            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                               {/* Selection checkbox indicator */}
                               <div
                                 className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
@@ -222,12 +222,12 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
                                 <Check className={`w-3 h-3 ${isSelected ? 'opacity-100' : 'opacity-0'}`} />
                               </div>
 
-                              <span className={isSelected ? 'text-[#F2B91E] font-bold' : 'text-neutral-100'}>
+                              <span className={`min-w-0 leading-snug ${isSelected ? 'text-[#F2B91E] font-bold' : 'text-neutral-100'}`}>
                                 {item.name}
                               </span>
 
                               {isSelected && selectedItem && (
-                                <span className="ml-1 text-[10px] font-mono font-bold text-black bg-[#F2B91E] border border-[#C99720] px-1.5 py-0.2 rounded">
+                                <span className="ml-0.5 sm:ml-1 text-[10px] font-mono font-bold text-black bg-[#F2B91E] border border-[#C99720] px-1.5 py-0.2 rounded shrink-0">
                                   {selectedItem.quantity > 1 ? `x${selectedItem.quantity}` : 'Sel'}
                                 </span>
                               )}
@@ -235,12 +235,12 @@ export const ImperioProductsSection: React.FC<ImperioProductsSectionProps> = ({
                           </td>
 
                           {/* Concentração (centralizada) */}
-                          <td className="py-3 sm:py-3.5 px-3 text-center text-xs sm:text-sm font-mono text-neutral-300">
+                          <td className="py-2.5 sm:py-3.5 px-1.5 sm:px-3 text-center text-[11px] sm:text-sm font-mono text-neutral-300 leading-snug">
                             {item.concentration}
                           </td>
 
                           {/* Valor (alinhado à direita, destacado em amarelo-ouro) */}
-                          <td className="py-3 sm:py-3.5 px-4 sm:px-5 text-right text-xs sm:text-sm font-mono font-bold text-[#F2B91E] whitespace-nowrap tabular-nums">
+                          <td className="py-2.5 sm:py-3.5 px-2.5 sm:px-5 text-right text-[11px] sm:text-sm font-mono font-bold text-[#F2B91E] whitespace-nowrap tabular-nums">
                             {item.price}
                           </td>
                         </tr>

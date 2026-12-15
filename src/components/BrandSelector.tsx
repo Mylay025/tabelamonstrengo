@@ -17,13 +17,17 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
 }) => {
   return (
     <div
-      className={`inline-flex items-center p-1 rounded-xl border backdrop-blur-md transition-all ${
-        fullWidth ? 'w-full grid grid-cols-3 gap-1.5 shadow-lg' : 'flex gap-1 shadow-md'
+      className={`p-1 rounded-xl border backdrop-blur-md transition-all ${
+        fullWidth
+          ? 'w-full grid grid-cols-2 sm:grid-cols-4 gap-1.5 shadow-lg'
+          : 'inline-flex items-center gap-1 shadow-md'
       } ${
         activeBrand === 'imperio'
           ? 'bg-[#0B0906]/95 border-[#C99720]/40 shadow-[0_2px_15px_rgba(201,151,32,0.15)]'
           : activeBrand === 'kronos'
           ? 'bg-[#040814]/95 border-[#00B4FF]/45 shadow-[0_2px_18px_rgba(0,180,255,0.18)]'
+          : activeBrand === 'phx'
+          ? 'bg-[#000000]/95 border-[#E50914]/60 shadow-[0_2px_18px_rgba(229,9,20,0.2)]'
           : 'bg-neutral-950/95 border-neutral-800 shadow-[0_2px_15px_rgba(220,38,38,0.12)]'
       } ${className}`}
       role="radiogroup"
@@ -35,7 +39,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
         role="radio"
         aria-checked={activeBrand === 'genoma'}
         onClick={() => onSelectBrand('genoma')}
-        className={`group relative flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
+        className={`group relative flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
           fullWidth ? 'w-full' : ''
         } ${
           activeBrand === 'genoma'
@@ -56,7 +60,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
           </svg>
         </span>
         <span className="whitespace-nowrap font-black">
-          {fullWidth ? 'Genoma' : 'Genoma'}
+          Genoma
         </span>
       </button>
 
@@ -66,7 +70,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
         role="radio"
         aria-checked={activeBrand === 'imperio'}
         onClick={() => onSelectBrand('imperio')}
-        className={`group relative flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
+        className={`group relative flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
           fullWidth ? 'w-full' : ''
         } ${
           activeBrand === 'imperio'
@@ -85,7 +89,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
           </svg>
         </span>
         <span className="whitespace-nowrap font-black">
-          {fullWidth ? 'Império' : 'Império'}
+          Império
         </span>
       </button>
 
@@ -95,7 +99,7 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
         role="radio"
         aria-checked={activeBrand === 'kronos'}
         onClick={() => onSelectBrand('kronos')}
-        className={`group relative flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
+        className={`group relative flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
           fullWidth ? 'w-full' : ''
         } ${
           activeBrand === 'kronos'
@@ -116,6 +120,35 @@ export const BrandSelector: React.FC<BrandSelectorProps> = ({
         </span>
         <span className="whitespace-nowrap font-black">
           Kronos
+        </span>
+      </button>
+
+      {/* Brand 4: PHX */}
+      <button
+        type="button"
+        role="radio"
+        aria-checked={activeBrand === 'phx'}
+        onClick={() => onSelectBrand('phx')}
+        className={`group relative flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-2 rounded-lg text-xs font-heading font-black tracking-wider uppercase transition-all duration-200 select-none ${
+          fullWidth ? 'w-full' : ''
+        } ${
+          activeBrand === 'phx'
+            ? 'bg-[#E50914] text-[#FFFFFF] shadow-[0_0_16px_rgba(229,9,20,0.45)] border border-[#E50914]'
+            : 'text-neutral-400 hover:text-[#FFFFFF] hover:bg-neutral-900/60'
+        }`}
+      >
+        {/* PHX Mini Icon */}
+        <span
+          className={`w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 ${
+            activeBrand === 'phx' ? 'text-[#FFFFFF]' : 'text-[#E50914]'
+          }`}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-full h-full">
+            <path d="M12 3l3 4 5-2-3 6 3 4-8 6-8-6 3-4-3-6 5 2 3-4z" />
+          </svg>
+        </span>
+        <span className="whitespace-nowrap font-black">
+          PHX
         </span>
       </button>
     </div>

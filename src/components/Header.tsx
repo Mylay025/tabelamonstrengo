@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Logo } from './Logo.tsx';
 import { ImperioLogo } from './ImperioLogo.tsx';
 import { KronosLogo } from './KronosLogo.tsx';
+import { PhxLogo } from './PhxLogo.tsx';
 import { BrandSelector } from './BrandSelector.tsx';
 import { BrandType } from '../types/brand.ts';
 import { Menu, X, ArrowRight, ShoppingCart } from 'lucide-react';
@@ -25,6 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isImperio = brand === 'imperio';
   const isKronos = brand === 'kronos';
+  const isPhx = brand === 'phx';
 
   // Check WhatsApp status
   const currentNumber = WHATSAPP_NUMBER || (typeof window !== 'undefined' ? localStorage.getItem('genoma_whatsapp_number') || '' : '');
@@ -36,6 +38,8 @@ export const Header: React.FC<HeaderProps> = ({
           ? 'Olá! Acessei a página da Império Pharma e gostaria de obter informações.'
           : isKronos
           ? 'Olá! Acessei a página da Kronos Pharma e gostaria de obter informações.'
+          : isPhx
+          ? 'Olá! Acessei a página da PHX e gostaria de obter informações.'
           : DEFAULT_WHATSAPP_MESSAGE
       )
     : null;
@@ -56,29 +60,39 @@ export const Header: React.FC<HeaderProps> = ({
           ? 'bg-[#0B0906]/95 border-b border-[#292319]'
           : isKronos
           ? 'bg-[#040814]/95 border-b border-[#0E244D]'
+          : isPhx
+          ? 'bg-[#000000]/95 border-b border-[#E50914]/50'
           : 'bg-black/90 border-b border-neutral-800/80'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Main Header Bar */}
-        <div className="flex items-center justify-between gap-3 sm:gap-6 md:gap-8 h-16 sm:h-20">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-6 h-16 sm:h-20">
           
           {/* Zone 1: Brand Wordmark & Desktop Selector */}
-          <div className="flex items-center gap-3 sm:gap-6 shrink-0 min-w-0">
+          <div className="flex items-center gap-3 xl:gap-4 shrink-0 min-w-0">
             <a href="#" className="flex items-center shrink-0 hover:opacity-90 transition-opacity">
-              {isImperio ? <ImperioLogo size="md" /> : isKronos ? <KronosLogo size="md" /> : <Logo size="md" />}
+              {isImperio ? (
+                <ImperioLogo size="md" />
+              ) : isKronos ? (
+                <KronosLogo size="md" />
+              ) : isPhx ? (
+                <PhxLogo size="md" />
+              ) : (
+                <Logo size="md" />
+              )}
             </a>
 
-            {/* Brand Switcher - Desktop & Tablet */}
+            {/* Brand Switcher - Wide Desktop */}
             {onSelectBrand && (
-              <div className="hidden sm:block">
+              <div className="hidden xl:block">
                 <BrandSelector activeBrand={brand} onSelectBrand={onSelectBrand} />
               </div>
             )}
           </div>
 
           {/* Zone 2: Clean single-line text navigation links */}
-          <nav className="hidden lg:flex items-center gap-6 lg:gap-8 text-sm font-semibold tracking-wider uppercase text-neutral-300">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-7 text-xs xl:text-[13px] 2xl:text-sm font-semibold tracking-wider uppercase text-neutral-300">
             <a
               href="#produtos"
               className={`hover:text-white transition-colors whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent ${
@@ -86,6 +100,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'hover:text-[#F2B91E] hover:border-[#F2B91E]'
                   : isKronos
                   ? 'hover:text-[#38BDF8] hover:border-[#00B4FF]'
+                  : isPhx
+                  ? 'hover:text-[#E50914] hover:border-[#E50914]'
                   : 'hover:text-red-500 hover:border-red-600'
               }`}
             >
@@ -104,6 +120,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'hover:text-[#F2B91E] hover:border-[#F2B91E]'
                   : isKronos
                   ? 'hover:text-[#38BDF8] hover:border-[#00B4FF]'
+                  : isPhx
+                  ? 'hover:text-[#E50914] hover:border-[#E50914]'
                   : 'hover:text-red-500 hover:border-red-600'
               }`}
             >
@@ -115,6 +133,8 @@ export const Header: React.FC<HeaderProps> = ({
                       ? 'bg-[#F2B91E] text-black'
                       : isKronos
                       ? 'bg-[#00B4FF] text-[#040814]'
+                      : isPhx
+                      ? 'bg-[#E50914] text-[#FFFFFF]'
                       : 'bg-red-600 text-white'
                   }`}
                 >
@@ -130,6 +150,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'hover:text-[#F2B91E] hover:border-[#F2B91E]'
                   : isKronos
                   ? 'hover:text-[#38BDF8] hover:border-[#00B4FF]'
+                  : isPhx
+                  ? 'hover:text-[#E50914] hover:border-[#E50914]'
                   : 'hover:text-red-500 hover:border-red-600'
               }`}
             >
@@ -146,6 +168,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'hover:text-[#F2B91E] hover:border-[#F2B91E]'
                   : isKronos
                   ? 'hover:text-[#38BDF8] hover:border-[#00B4FF]'
+                  : isPhx
+                  ? 'hover:text-[#E50914] hover:border-[#E50914]'
                   : 'hover:text-red-500 hover:border-red-600'
               }`}
             >
@@ -164,13 +188,21 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-[#14110C] hover:bg-[#292319] text-[#F2B91E] border border-[#C99720]/50 hover:border-[#F2B91E]'
                     : isKronos
                     ? 'bg-[#071129] hover:bg-[#0B1A3D] text-[#38BDF8] border border-[#1E40AF]/60 hover:border-[#00B4FF]'
+                    : isPhx
+                    ? 'bg-[#000000] hover:bg-[#E50914]/15 text-[#FFFFFF] border border-[#E50914]/60 hover:border-[#E50914]'
                     : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 hover:border-red-600'
                 }`}
                 title="Ver lista de orçamento"
               >
                 <ShoppingCart
                   className={`w-4 h-4 ${
-                    isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                    isImperio
+                      ? 'text-[#F2B91E]'
+                      : isKronos
+                      ? 'text-[#38BDF8]'
+                      : isPhx
+                      ? 'text-[#E50914]'
+                      : 'text-red-500'
                   }`}
                 />
                 <span>Orçamento ({quoteCount})</span>
@@ -187,6 +219,8 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] hover:from-[#F2B91E] hover:to-[#C99720] text-black font-black border border-[#F2B91E]/60 shadow-yellow-950/40'
                     : isKronos
                     ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-[#2563EB] hover:to-[#00B4FF] text-white font-black border border-[#38BDF8]/60 shadow-[0_0_16px_rgba(0,180,255,0.28)]'
+                    : isPhx
+                    ? 'bg-[#E50914] hover:bg-[#E50914]/90 text-[#FFFFFF] font-black border border-[#E50914] shadow-[0_0_16px_rgba(229,9,20,0.3)]'
                     : 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 active:from-red-800 text-white border border-red-500/30 shadow-red-950/40'
                 }`}
               >
@@ -202,6 +236,8 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] hover:from-[#F2B91E] hover:to-[#C99720] text-black font-black border border-[#F2B91E]/60 shadow-yellow-950/40'
                     : isKronos
                     ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-[#2563EB] hover:to-[#00B4FF] text-white font-black border border-[#38BDF8]/60 shadow-[0_0_16px_rgba(0,180,255,0.28)]'
+                    : isPhx
+                    ? 'bg-[#E50914] hover:bg-[#E50914]/90 text-[#FFFFFF] font-black border border-[#E50914] shadow-[0_0_16px_rgba(229,9,20,0.3)]'
                     : 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 active:from-red-800 text-white border border-red-500/30 shadow-red-950/40'
                 }`}
                 title="Configurar número de WhatsApp"
@@ -223,13 +259,21 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'text-[#F2B91E] bg-[#14110C] border-[#292319]'
                     : isKronos
                     ? 'text-[#38BDF8] bg-[#071129] border-[#0E244D]'
+                    : isPhx
+                    ? 'text-[#E50914] bg-[#000000] border-[#E50914]/60'
                     : 'text-neutral-200 bg-neutral-900 border border-neutral-800'
                 }`}
                 aria-label="Abrir orçamento"
               >
                 <ShoppingCart
                   className={`w-5 h-5 ${
-                    isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-500'
+                    isImperio
+                      ? 'text-[#F2B91E]'
+                      : isKronos
+                      ? 'text-[#38BDF8]'
+                      : isPhx
+                      ? 'text-[#E50914]'
+                      : 'text-red-500'
                   }`}
                 />
                 <span
@@ -238,6 +282,8 @@ export const Header: React.FC<HeaderProps> = ({
                       ? 'bg-[#F2B91E] text-black'
                       : isKronos
                       ? 'bg-[#00B4FF] text-[#040814]'
+                      : isPhx
+                      ? 'bg-[#E50914] text-[#FFFFFF]'
                       : 'bg-red-600 text-white'
                   }`}
                 >
@@ -254,6 +300,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-neutral-200 border-[#292319] bg-[#14110C] hover:border-[#C99720]'
                   : isKronos
                   ? 'text-neutral-200 border-[#0E244D] bg-[#071129] hover:border-[#00B4FF]'
+                  : isPhx
+                  ? 'text-[#FFFFFF] border-[#E50914]/60 bg-[#000000] hover:border-[#E50914]'
                   : 'text-neutral-300 hover:text-white border-neutral-800 bg-neutral-900/60'
               }`}
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
@@ -263,9 +311,9 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Dedicated Mobile Brand Selector Bar - 100% full width, zero clipping on any phone */}
+        {/* Dedicated Mobile & Tablet Brand Selector Bar - 100% full width, zero clipping on any screen */}
         {onSelectBrand && (
-          <div className="sm:hidden pb-3 pt-1 flex justify-center w-full">
+          <div className="xl:hidden pb-3 pt-1 flex justify-center w-full">
             <BrandSelector activeBrand={brand} onSelectBrand={onSelectBrand} fullWidth />
           </div>
         )}
@@ -279,6 +327,8 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[#0B0906] border-[#292319]'
               : isKronos
               ? 'bg-[#040814] border-[#0E244D]'
+              : isPhx
+              ? 'bg-[#000000] border-[#E50914]/50'
               : 'bg-neutral-950/98 border-neutral-800'
           }`}
         >
@@ -301,13 +351,21 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-neutral-200 hover:text-[#F2B91E] border-[#292319]'
                   : isKronos
                   ? 'text-neutral-200 hover:text-[#38BDF8] border-[#0E244D]'
+                  : isPhx
+                  ? 'text-[#FFFFFF] hover:text-[#E50914] border-[#E50914]/30'
                   : 'text-neutral-200 hover:text-red-500 border-neutral-900'
               }`}
             >
               <span>Produtos</span>
               <ArrowRight
                 className={`w-4 h-4 ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-600'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-red-600'
                 }`}
               />
             </a>
@@ -320,6 +378,8 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-neutral-200 hover:text-[#F2B91E] border-[#292319]'
                   : isKronos
                   ? 'text-neutral-200 hover:text-[#38BDF8] border-[#0E244D]'
+                  : isPhx
+                  ? 'text-[#FFFFFF] hover:text-[#E50914] border-[#E50914]/30'
                   : 'text-neutral-200 hover:text-red-500 border-neutral-900'
               }`}
             >
@@ -332,6 +392,8 @@ export const Header: React.FC<HeaderProps> = ({
                         ? 'bg-[#F2B91E] text-black'
                         : isKronos
                         ? 'bg-[#00B4FF] text-[#040814]'
+                        : isPhx
+                        ? 'bg-[#E50914] text-[#FFFFFF]'
                         : 'bg-red-600 text-white'
                     }`}
                   >
@@ -341,7 +403,13 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <ArrowRight
                 className={`w-4 h-4 ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-600'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-red-600'
                 }`}
               />
             </a>
@@ -354,13 +422,21 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-neutral-200 hover:text-[#F2B91E] border-[#292319]'
                   : isKronos
                   ? 'text-neutral-200 hover:text-[#38BDF8] border-[#0E244D]'
+                  : isPhx
+                  ? 'text-[#FFFFFF] hover:text-[#E50914] border-[#E50914]/30'
                   : 'text-neutral-200 hover:text-red-500 border-neutral-900'
               }`}
             >
               <span>Fretes</span>
               <ArrowRight
                 className={`w-4 h-4 ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-600'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-red-600'
                 }`}
               />
             </a>
@@ -378,13 +454,21 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-neutral-200 hover:text-[#F2B91E] border-[#292319]'
                   : isKronos
                   ? 'text-neutral-200 hover:text-[#38BDF8] border-[#0E244D]'
+                  : isPhx
+                  ? 'text-[#FFFFFF] hover:text-[#E50914] border-[#E50914]/30'
                   : 'text-neutral-200 hover:text-red-500 border-neutral-900'
               }`}
             >
               <span>Fale com o vendedor</span>
               <ArrowRight
                 className={`w-4 h-4 ${
-                  isImperio ? 'text-[#F2B91E]' : isKronos ? 'text-[#38BDF8]' : 'text-red-600'
+                  isImperio
+                    ? 'text-[#F2B91E]'
+                    : isKronos
+                    ? 'text-[#38BDF8]'
+                    : isPhx
+                    ? 'text-[#E50914]'
+                    : 'text-red-600'
                 }`}
               />
             </a>
@@ -401,6 +485,8 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] text-black font-black shadow-yellow-950/40'
                     : isKronos
                     ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] text-white font-black shadow-[0_0_16px_rgba(0,180,255,0.28)]'
+                    : isPhx
+                    ? 'bg-[#E50914] text-[#FFFFFF] font-black shadow-[0_0_16px_rgba(229,9,20,0.3)]'
                     : 'bg-red-600 hover:bg-red-500 text-white shadow-red-950'
                 }`}
               >
@@ -419,6 +505,8 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-gradient-to-r from-[#C99720] via-[#F2B91E] to-[#C99720] text-black font-black shadow-yellow-950/40'
                     : isKronos
                     ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] text-white font-black shadow-[0_0_16px_rgba(0,180,255,0.28)]'
+                    : isPhx
+                    ? 'bg-[#E50914] text-[#FFFFFF] font-black shadow-[0_0_16px_rgba(229,9,20,0.3)]'
                     : 'bg-red-600 hover:bg-red-500 text-white shadow-red-950'
                 }`}
               >

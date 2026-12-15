@@ -31,13 +31,13 @@ export const KronosHero: React.FC<KronosHeroProps> = ({ onOpenWhatsAppConfig }) 
         </div>
 
         {/* Main Brand Title - Metallic White & Electric Blue Finish */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase mb-3">
+        <h1 className="text-3xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight uppercase mb-3">
           <span className="text-metallic">KRONOS</span>{' '}
           <span className="text-[#38BDF8] drop-shadow-[0_0_25px_rgba(0,180,255,0.5)]">PHARMA</span>
         </h1>
 
         {/* Subtitle matching brand identity */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-slate-300 mb-8 sm:mb-10 max-w-2xl">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-3 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-slate-300 mb-8 sm:mb-10 max-w-2xl">
           <span>RESULTADOS CONSISTENTES</span>
           <span className="text-[#00B4FF] font-black hidden sm:inline">|</span>
           <span>TECNOLOGIA &amp; PRECISÃO</span>

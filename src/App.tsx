@@ -3,9 +3,11 @@ import { Header } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
 import { ImperioHero } from './components/ImperioHero.tsx';
 import { KronosHero } from './components/KronosHero.tsx';
+import { PhxHero } from './components/PhxHero.tsx';
 import { ProductsSection } from './components/ProductsSection.tsx';
 import { ImperioProductsSection } from './components/ImperioProductsSection.tsx';
 import { KronosProductsSection } from './components/KronosProductsSection.tsx';
+import { PhxProductsSection } from './components/PhxProductsSection.tsx';
 import { QuoteSection } from './components/QuoteSection.tsx';
 import { QuoteDrawer } from './components/QuoteDrawer.tsx';
 import { FloatingQuoteBar } from './components/FloatingQuoteBar.tsx';
@@ -25,7 +27,7 @@ export default function App() {
   const [activeBrand, setActiveBrand] = useState<BrandType>(() => {
     try {
       const saved = localStorage.getItem('active_brand_choice');
-      if (saved === 'imperio' || saved === 'kronos') return saved;
+      if (saved === 'imperio' || saved === 'kronos' || saved === 'phx') return saved;
       return 'genoma';
     } catch {
       return 'genoma';
@@ -40,6 +42,8 @@ export default function App() {
         document.title = 'Império Pharma - Catálogo Oficial e Tabela de Fretes';
       } else if (activeBrand === 'kronos') {
         document.title = 'Kronos Pharma - Catálogo Oficial e Tabela de Fretes';
+      } else if (activeBrand === 'phx') {
+        document.title = 'PHX - Catálogo Oficial e Tabela de Fretes';
       } else {
         document.title = 'Genoma Labs - Catálogo e Tabela de Fretes';
       }
@@ -89,6 +93,15 @@ export default function App() {
     }
   });
 
+  const [phxQuoteItems, setPhxQuoteItems] = useState<QuoteItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('phx_quote_items');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem('genoma_quote_items', JSON.stringify(genomaQuoteItems));
@@ -113,18 +126,30 @@ export default function App() {
     }
   }, [kronosQuoteItems]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('phx_quote_items', JSON.stringify(phxQuoteItems));
+    } catch {
+      // ignore
+    }
+  }, [phxQuoteItems]);
+
   // Get active quote items according to the active brand
   const activeQuoteItems =
     activeBrand === 'imperio'
       ? imperioQuoteItems
       : activeBrand === 'kronos'
       ? kronosQuoteItems
+      : activeBrand === 'phx'
+      ? phxQuoteItems
       : genomaQuoteItems;
   const setActiveQuoteItems =
     activeBrand === 'imperio'
       ? setImperioQuoteItems
       : activeBrand === 'kronos'
       ? setKronosQuoteItems
+      : activeBrand === 'phx'
+      ? setPhxQuoteItems
       : setGenomaQuoteItems;
 
   // Toggle product selection: adds with qty 1 or removes if already in list
@@ -161,6 +186,7 @@ export default function App() {
 
   const isImperio = activeBrand === 'imperio';
   const isKronos = activeBrand === 'kronos';
+  const isPhx = activeBrand === 'phx';
 
   return (
     <div
@@ -169,6 +195,8 @@ export default function App() {
           ? 'bg-[#0B0906] selection:bg-[#F2B91E] selection:text-black'
           : isKronos
           ? 'bg-[#040814] selection:bg-[#00B4FF] selection:text-[#040814]'
+          : isPhx
+          ? 'bg-[#000000] selection:bg-[#E50914] selection:text-[#FFFFFF]'
           : 'bg-black selection:bg-red-600 selection:text-white'
       }`}
     >
@@ -188,6 +216,8 @@ export default function App() {
           <ImperioHero onOpenWhatsAppConfig={() => setConfigModalOpen(true)} />
         ) : isKronos ? (
           <KronosHero onOpenWhatsAppConfig={() => setConfigModalOpen(true)} />
+        ) : isPhx ? (
+          <PhxHero onOpenWhatsAppConfig={() => setConfigModalOpen(true)} />
         ) : (
           <Hero onOpenWhatsAppConfig={() => setConfigModalOpen(true)} />
         )}
@@ -202,6 +232,12 @@ export default function App() {
         ) : isKronos ? (
           <KronosProductsSection
             quoteItems={kronosQuoteItems}
+            onToggleProduct={handleToggleProduct}
+            onOpenQuote={() => setIsDrawerOpen(true)}
+          />
+        ) : isPhx ? (
+          <PhxProductsSection
+            quoteItems={phxQuoteItems}
             onToggleProduct={handleToggleProduct}
             onOpenQuote={() => setIsDrawerOpen(true)}
           />
